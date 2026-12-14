@@ -4,6 +4,36 @@ A personal income and expense tracker with a native Android app and a Kotlin/Kto
 
 The app is **offline-first**: every screen reads from a local Room database, and a WorkManager-based sync engine keeps that data in step with the user's account on the server in the background.
 
+<p align="center">
+  <img src="android/screenshots/home.jpg" width="180" alt="Home"/>
+  <img src="android/screenshots/add_expense.jpg" width="180" alt="Add transaction"/>
+  <img src="android/screenshots/statistic.jpg" width="180" alt="Statistics"/>
+  <img src="android/screenshots/dark.jpg" width="180" alt="Dark mode"/>
+</p>
+
+**Demo video:** [TODO: YouTube link] · **Stack:** Kotlin, MVVM, Room, Hilt, Retrofit, WorkManager · Ktor, PostgreSQL, Docker
+
+### Highlights
+
+- **Full product, end to end:** Android app + Ktor REST API + PostgreSQL, deployed with Docker, release build with R8.
+- **Offline-first sync:** works without a connection; a WorkManager sync engine pushes and pulls changes with Last-Edit-Wins.
+- **Secure auth:** JWT with automatic token refresh and an encrypted session; per-account data cleanup on logout and login.
+- **Statistics and monetization:** bar, pie and line charts with time filters; AdMob banner and rewarded ads behind UMP consent.
+- **Built with AI tools, reviewed by hand:** see [How I Built It with AI](#how-i-built-it-with-ai).
+
+---
+
+## How I Built It with AI
+
+I built this project with AI coding tools (mainly Claude Code) as a pair programmer, while keeping every design decision and every line of merged code under my own review.
+
+- **Planning:** I used AI to break features (auth, sync, statistics) into small steps and to compare approaches before coding, for example an outbox table vs. a per-row sync status ([Key Design Decisions](#key-design-decisions)).
+- **Implementation:** AI drafted code for each step. I read, ran and adjusted it to fit the existing MVVM + Room + Hilt structure instead of accepting it as written.
+- **Debugging:** AI helped trace bugs from logs and code. Real examples fixed this way are in the commit history: an auth token refresh loop, sync work that kept running after logout, and one account's data leaking into the next login on the same device.
+- **Review and release:** I used AI to review diffs before committing and to prepare the release build (R8/ProGuard, removing debug logs, backup rules).
+
+What I learned: AI is fast at writing code but can miss app-wide state such as the session, background workers and local data across logout and login. Those bugs only showed up when I tested real flows myself, so I always check AI output against the whole app, not just the file it changed.
+
 ---
 
 ## Overview
